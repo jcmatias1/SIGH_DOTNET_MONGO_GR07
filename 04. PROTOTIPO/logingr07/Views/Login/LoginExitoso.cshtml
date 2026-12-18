@@ -1,0 +1,22 @@
+@* Pantalla intermedia tras un inicio de sesión correcto; redirige al menú principal *@
+@{
+    Layout = "_Base";
+    ViewData["Titulo"] = "Bienvenido";
+    var usuario = SeguridadMiddleware.Usuario(Context);
+}
+
+@section Cabeza {
+    <meta http-equiv="refresh" content="2;url=@Url.Content("~/inicio")">
+}
+
+<div class="bienvenida">
+    <div>
+        <img src="~/img/logo-sigh.svg" alt="SIGH">
+        <h1>Bienvenido, @usuario.NombreCompleto</h1>
+        <p>Perfil: <strong>@usuario.PerfilesTexto</strong> ·
+            Último acceso: @usuario.UltimoAccesoTexto</p>
+        <p class="mb-0">Cargando los módulos habilitados para su perfil...</p>
+        <div class="barra-carga"><span></span></div>
+        <p class="mt-3"><a class="text-white" href="~/inicio">Continuar <i class="bi bi-arrow-right"></i></a></p>
+    </div>
+</div>
